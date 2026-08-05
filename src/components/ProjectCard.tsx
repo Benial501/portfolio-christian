@@ -1,0 +1,98 @@
+import { motion } from 'framer-motion'
+import { GitHubIcon } from '@/components/icons'
+import { ProjectImageCarousel } from '@/components/ProjectImageCarousel'
+import type { Project } from '@/data/projects'
+
+interface ProjectCardProps {
+  project: Project
+}
+
+export function ProjectCard({ project }: ProjectCardProps) {
+  const gallery = project.images?.length
+    ? project.images
+    : project.image
+      ? [project.image]
+      : []
+
+  return (
+    <motion.article
+      className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-soft)]"
+      initial={{ opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.55, ease: 'easeOut' }}
+    >
+      {gallery.length > 0 ? (
+        <ProjectImageCarousel
+          images={gallery}
+          alt={`Anteprima progetto ${project.title}`}
+          captions={project.imageCaptions}
+        />
+      ) : null}
+
+      <div className="p-6 md:p-8">
+        <div className="mb-4 flex flex-wrap items-center gap-2">
+          <span className="rounded-[var(--radius-full)] bg-[var(--color-accent)]/10 px-3 py-1 text-xs font-semibold text-[var(--color-accent)]">
+            {project.badge}
+          </span>
+          <span className="rounded-[var(--radius-full)] border border-[var(--color-border)] px-3 py-1 text-xs font-medium text-[var(--color-muted)]">
+            {project.statusLabel}
+          </span>
+        </div>
+
+        <h3 className="text-2xl font-bold tracking-tight text-[var(--color-text)] md:text-3xl">
+          {project.title}
+        </h3>
+
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
+          <div>
+            <h4 className="text-sm font-semibold uppercase tracking-[0.12em] text-[var(--color-text)]">
+              Il problema
+            </h4>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--color-muted)] md:text-base">
+              {project.problem}
+            </p>
+          </div>
+          <div>
+            <h4 className="text-sm font-semibold uppercase tracking-[0.12em] text-[var(--color-text)]">
+              La soluzione
+            </h4>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--color-muted)] md:text-base">
+              {project.solution}
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-8">
+          <h4 className="text-sm font-semibold uppercase tracking-[0.12em] text-[var(--color-text)]">
+            Competenze applicate
+          </h4>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {project.tags.map((tag) => (
+              <li
+                key={tag}
+                className="rounded-[var(--radius-full)] bg-[var(--color-surface-soft)] px-3 py-1 text-xs font-medium text-[var(--color-muted)]"
+              >
+                {tag}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {project.githubUrl ? (
+          <div className="mt-6">
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--color-muted)] transition-colors hover:text-[var(--color-text)]"
+            >
+              <GitHubIcon className="h-4 w-4" />
+              Repository GitHub
+            </a>
+          </div>
+        ) : null}
+      </div>
+    </motion.article>
+  )
+}

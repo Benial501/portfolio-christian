@@ -1,0 +1,20 @@
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --color-bg: #fafaf9;
+  --color-text: #111111;
+  --color-muted: #666666;
+  --color-accent: #2563eb;
+  --color-accent-hover: #1d4ed8;
+  --color-border: #e5e7eb;
+  --color-surface: #ffffff;
+  --color-surface-soft: #f4f4f3;
+
+  --shadow-soft: 0 8px 30px rgba(17, 17, 17, 0.06);
+  --shadow-card: 0 12px 40px rgba(17, 17, 17, 0.1);
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-full: 9999px;
+}

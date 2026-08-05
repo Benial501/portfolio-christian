@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://christianmaiolo.vercel.app/sitemap.xml

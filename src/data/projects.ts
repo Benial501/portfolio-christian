@@ -1,0 +1,33 @@
+export interface Project {
+  id: string
+  title: string
+  badge: string
+  statusLabel: string
+  status?: 'completed' | 'in-progress' | 'concept'
+  problem: string
+  solution: string
+  tags: string[]
+  featured?: boolean
+  image?: string
+  images?: string[]
+  imageCaptions?: string[]
+  githubUrl?: string
+  liveUrl?: string
+}
+
+export const projects: Project[] = [
+  {
+    id: 'wallt',
+    title: 'WALLT',
+    badge: 'Progetto personale',
+    statusLabel: 'In sviluppo',
+    status: 'in-progress',
+    problem:
+      'Necessità di avere maggiore controllo sulla gestione delle proprie finanze personali.',
+    solution:
+      'Ho progettato e sviluppato una web app per monitorare entrate, spese e organizzare il proprio budget.',
+    tags: ['UI/UX', 'Product Design', 'Frontend Development', 'Web App'],
+    featured: true,
+    githubUrl: 'https://github.com/Benial501/wallt',
+  },
+]
