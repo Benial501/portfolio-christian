@@ -1,6 +1,6 @@
-import { Download, Mail } from 'lucide-react'
+import { Download, Mail, Phone } from 'lucide-react'
 import { Button } from '@/components/Button'
-import { GitHubIcon } from '@/components/icons'
+import { GitHubIcon, LinkedInIcon } from '@/components/icons'
 
 const socials = [
   {
@@ -9,9 +9,20 @@ const socials = [
     icon: Mail,
   },
   {
+    href: 'tel:+393923112440',
+    label: 'Telefono',
+    icon: Phone,
+  },
+  {
     href: 'https://github.com/Benial501',
     label: 'GitHub',
     icon: GitHubIcon,
+    external: true,
+  },
+  {
+    href: 'https://www.linkedin.com/in/christian-maiolo-4b2126428/',
+    label: 'LinkedIn',
+    icon: LinkedInIcon,
     external: true,
   },
 ]

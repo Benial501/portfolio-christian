@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
-import { Mail } from 'lucide-react'
+import { Mail, Phone } from 'lucide-react'
 import { Button } from '@/components/Button'
-import { GitHubIcon } from '@/components/icons'
+import { GitHubIcon, LinkedInIcon } from '@/components/icons'
 import { SectionTitle } from '@/components/SectionTitle'
 
 export function Contact() {
@@ -28,6 +28,10 @@ export function Contact() {
                 <Mail className="h-4 w-4" />
                 Scrivimi una email
               </Button>
+              <Button href="tel:+393923112440" variant="secondary">
+                <Phone className="h-4 w-4" />
+                392 311 2440
+              </Button>
               <Button
                 href="https://github.com/Benial501"
                 variant="secondary"
@@ -35,6 +39,14 @@ export function Contact() {
               >
                 <GitHubIcon className="h-4 w-4" />
                 GitHub
+              </Button>
+              <Button
+                href="https://www.linkedin.com/in/christian-maiolo-4b2126428/"
+                variant="secondary"
+                external
+              >
+                <LinkedInIcon className="h-4 w-4" />
+                LinkedIn
               </Button>
             </div>
 
