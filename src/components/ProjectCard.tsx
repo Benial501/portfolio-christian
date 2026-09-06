@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { ArrowUpRight } from 'lucide-react'
 import { GitHubIcon } from '@/components/icons'
 import { ProjectImageCarousel } from '@/components/ProjectImageCarousel'
 import type { Project } from '@/data/projects'
@@ -35,9 +36,21 @@ export function ProjectCard({ project }: ProjectCardProps) {
           <span className="rounded-[var(--radius-full)] bg-[var(--color-accent)]/10 px-3 py-1 text-xs font-semibold text-[var(--color-accent)]">
             {project.badge}
           </span>
-          <span className="rounded-[var(--radius-full)] border border-[var(--color-border)] px-3 py-1 text-xs font-medium text-[var(--color-muted)]">
-            {project.statusLabel}
-          </span>
+          {project.liveUrl ? (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 rounded-[var(--radius-full)] border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1 text-xs font-semibold text-[var(--color-text)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
+            >
+              {project.statusLabel}
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          ) : (
+            <span className="rounded-[var(--radius-full)] border border-[var(--color-border)] px-3 py-1 text-xs font-medium text-[var(--color-muted)]">
+              {project.statusLabel}
+            </span>
+          )}
         </div>
 
         <h3 className="text-2xl font-bold tracking-tight text-[var(--color-text)] md:text-3xl">
@@ -79,19 +92,35 @@ export function ProjectCard({ project }: ProjectCardProps) {
           </ul>
         </div>
 
-        {project.githubUrl ? (
-          <div className="mt-6">
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--color-muted)] transition-colors hover:text-[var(--color-text)]"
-            >
-              <GitHubIcon className="h-4 w-4" />
-              Repository GitHub
-            </a>
+        {(project.githubUrl || project.liveUrl) && (
+          <div className="mt-6 flex flex-wrap items-center gap-4">
+            {project.githubUrl ? (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--color-muted)] transition-colors hover:text-[var(--color-text)]"
+              >
+                <GitHubIcon className="h-4 w-4" />
+                Repository GitHub
+              </a>
+            ) : null}
+            {project.liveUrl ? (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--color-accent)] transition-opacity hover:opacity-80"
+              >
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--color-accent)] opacity-40" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--color-accent)]" />
+                </span>
+                In produzione
+              </a>
+            ) : null}
           </div>
-        ) : null}
+        )}
       </div>
     </motion.article>
   )

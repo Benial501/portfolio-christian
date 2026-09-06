@@ -20,8 +20,8 @@ export const projects: Project[] = [
     id: 'wallt',
     title: 'WALLT',
     badge: 'Progetto personale',
-    statusLabel: 'In sviluppo',
-    status: 'in-progress',
+    statusLabel: 'Visualizza app',
+    status: 'completed',
     problem:
       'Necessità di avere maggiore controllo sulla gestione delle proprie finanze personali.',
     solution:
@@ -29,5 +29,6 @@ export const projects: Project[] = [
     tags: ['UI/UX', 'Product Design', 'Frontend Development', 'Web App'],
     featured: true,
     githubUrl: 'https://github.com/Benial501/wallt',
+    liveUrl: 'https://www.wallt.it',
   },
 ]
