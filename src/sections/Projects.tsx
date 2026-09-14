@@ -5,6 +5,10 @@ import walltDesktop from '@/assets/projects/wallt-desktop.png'
 import walltMobile from '@/assets/projects/wallt-mobile.png'
 import walltTransazioni from '@/assets/projects/wallt-transazioni.png'
 import walltLogin from '@/assets/projects/wallt-login.png'
+import asportoHome from '@/assets/projects/asporto-home.jpg'
+import asportoMenu from '@/assets/projects/asporto-menu.jpg'
+import asportoCarrello from '@/assets/projects/asporto-carrello.jpg'
+import asportoRistorante from '@/assets/projects/asporto-ristorante.jpg'
 
 const projectsWithImages = projects.map((project) => {
   if (project.id === 'wallt') {
@@ -12,6 +16,14 @@ const projectsWithImages = projects.map((project) => {
       ...project,
       images: [walltDesktop, walltMobile, walltTransazioni, walltLogin],
       imageCaptions: ['Desktop', 'Mobile', 'Transazioni', 'Login'],
+    }
+  }
+
+  if (project.id === 'prenotazioni-ristorante') {
+    return {
+      ...project,
+      images: [asportoHome, asportoMenu, asportoCarrello, asportoRistorante],
+      imageCaptions: ['Home', 'Menu', 'Carrello', 'Area ristorante'],
     }
   }
 

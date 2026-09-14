@@ -7,6 +7,13 @@ export interface GithubProject {
 
 export const githubProjects: GithubProject[] = [
   {
+    name: 'App asporto - ristorazioni',
+    description:
+      'Piattaforma mobile-first per ordini da asporto e gestione ordini ristoranti',
+    technology: 'TypeScript',
+    github: 'https://github.com/Benial501/prenotazioni-ristorante',
+  },
+  {
     name: 'WALLT',
     description: 'Web app per la gestione delle finanze personali',
     technology: 'Vue',

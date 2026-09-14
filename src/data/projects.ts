@@ -31,4 +31,19 @@ export const projects: Project[] = [
     githubUrl: 'https://github.com/Benial501/wallt',
     liveUrl: 'https://www.wallt.it',
   },
+  {
+    id: 'prenotazioni-ristorante',
+    title: 'App asporto - ristorazioni',
+    badge: 'Progetto personale',
+    statusLabel: 'Visualizza app',
+    status: 'completed',
+    problem:
+      'I ristoranti spesso gestiscono gli ordini da asporto in modo frammentato, senza un flusso chiaro per clienti e staff.',
+    solution:
+      'Ho progettato e sviluppato una piattaforma mobile-first per ordini da asporto: menu personalizzabile, checkout ospite o con account e gestione ordini per i ristoratori.',
+    tags: ['UI/UX', 'Product Design', 'Frontend Development', 'Web App'],
+    featured: true,
+    githubUrl: 'https://github.com/Benial501/prenotazioni-ristorante',
+    liveUrl: 'https://prenotazioni-ristorante-demo.vercel.app/',
+  },
 ]
