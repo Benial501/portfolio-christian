@@ -1,5 +1,6 @@
 import type { LucideIcon } from 'lucide-react'
 import {
+  Bot,
   Braces,
   Code2,
   Database,
@@ -54,6 +55,7 @@ export const skillCategories: SkillCategory[] = [
       { name: 'Git', icon: GitBranch },
       { name: 'GitHub', icon: GitHubIcon },
       { name: 'Cursor AI', icon: Sparkles },
+      { name: 'Claude Code', icon: Bot },
     ],
   },
   {

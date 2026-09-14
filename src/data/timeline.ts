@@ -2,9 +2,9 @@ import type { LucideIcon } from 'lucide-react'
 import {
   BookOpen,
   Briefcase,
+  FolderKanban,
   Leaf,
   ShoppingBag,
-  Wallet,
 } from 'lucide-react'
 
 export interface TimelineEvent {
@@ -49,11 +49,11 @@ export const timeline: TimelineEvent[] = [
     icon: Briefcase,
   },
   {
-    id: 'wallt',
+    id: 'progetti-personali',
     year: '2026',
-    title: 'WALLT — Progetto personale',
+    title: 'Progetti personali',
     description:
-      'Web app personale dedicata alla gestione delle finanze, sviluppata per applicare competenze tecniche e progettazione prodotto.',
-    icon: Wallet,
+      'Continuo ad accumulare esperienza pratica creando progetti personali, applicando e consolidando competenze di sviluppo, design e product thinking.',
+    icon: FolderKanban,
   },
 ]
