@@ -19,6 +19,13 @@ export const githubProjects: GithubProject[] = [
     github: 'https://github.com/Benial501/dayly',
   },
   {
+    name: 'App asporto - ristorazioni',
+    description:
+      'Piattaforma mobile-first per ordini da asporto e gestione ordini ristoranti',
+    technology: 'TypeScript',
+    github: 'https://github.com/Benial501/prenotazioni-ristorante',
+  },
+  {
     name: 'CRM LAB',
     description: 'Sito della mia agenzia digitale per attività e professionisti',
     technology: 'TypeScript',

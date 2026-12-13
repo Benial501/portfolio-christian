@@ -63,6 +63,7 @@ export const projects: Project[] = [
       'Ho progettato e sviluppato una piattaforma mobile-first per ordini da asporto: menu personalizzabile, checkout ospite o con account e gestione ordini per i ristoratori.',
     tags: ['Next.js', 'React', 'TypeScript', 'Prisma', 'Tailwind CSS', 'Zod'],
     featured: true,
+    githubUrl: 'https://github.com/Benial501/prenotazioni-ristorante',
     liveUrl: 'https://prenotazioni-ristorante-demo.vercel.app/',
   },
   {
