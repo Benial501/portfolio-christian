@@ -50,9 +50,9 @@ export function Hero() {
             {...fadeUp}
             transition={{ duration: 0.6, ease: 'easeOut', delay: 0.1 }}
           >
-            Interessato allo sviluppo frontend e alla creazione di prodotti
-            digitali. Sto costruendo il mio percorso attraverso progetti
-            personali ed esperienze pratiche in ambito aziendale.
+            Costruisco applicazioni web complete, dall’interfaccia al database,
+            e le pubblico online. Diplomato in Informatica all’ITIS Antonio
+            Meucci.
           </motion.p>
 
           <motion.div

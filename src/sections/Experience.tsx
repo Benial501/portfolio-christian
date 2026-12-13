@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Leaf } from 'lucide-react'
+import { Leaf, Package } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { Card } from '@/components/Card'
 import { ProjectImageCarousel } from '@/components/ProjectImageCarousel'
@@ -45,11 +45,11 @@ function GardenMedia() {
 }
 
 export function Experience() {
-  const featured = experiences.filter((item) => item.featured)
-  const secondary = experiences.filter((item) => !item.featured)
-
   return (
-    <section id="esperienze" className="bg-[var(--color-surface)] py-20 md:py-28">
+    <section
+      id="esperienze"
+      className="bg-[var(--color-surface)] py-20 md:py-28"
+    >
       <div className="container-page">
         <SectionTitle
           title="Esperienze"
@@ -57,81 +57,101 @@ export function Experience() {
         />
 
         <div className="space-y-5">
-          {featured.map((item, index) => (
-            <motion.article
-              key={item.id}
-              className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-bg)] shadow-[var(--shadow-soft)]"
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, ease: 'easeOut', delay: index * 0.06 }}
-            >
-              <ProjectImageCarousel
-                images={commitImages}
-                alt={`Anteprima ${item.role}`}
-                captions={commitCaptions}
-              />
+          {experiences.map((item, index) =>
+            item.featured ? (
+              <motion.article
+                key={item.id}
+                className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-bg)] shadow-[var(--shadow-soft)]"
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.5,
+                  ease: 'easeOut',
+                  delay: index * 0.06,
+                }}
+              >
+                <div className="p-6 md:p-8">
+                  <div className="mb-4 flex flex-wrap items-center gap-2">
+                    <span className="rounded-[var(--radius-full)] bg-[var(--color-accent)]/10 px-3 py-1 text-xs font-semibold text-[var(--color-accent)]">
+                      {item.category}
+                    </span>
+                    <span className="rounded-[var(--radius-full)] border border-[var(--color-border)] px-3 py-1 text-xs font-medium text-[var(--color-muted)]">
+                      {item.period}
+                    </span>
+                  </div>
 
-              <div className="p-6 md:p-8">
-                <div className="mb-4 flex flex-wrap items-center gap-2">
-                  <span className="rounded-[var(--radius-full)] bg-[var(--color-accent)]/10 px-3 py-1 text-xs font-semibold text-[var(--color-accent)]">
-                    {item.category}
-                  </span>
-                  <span className="rounded-[var(--radius-full)] border border-[var(--color-border)] px-3 py-1 text-xs font-medium text-[var(--color-muted)]">
-                    {item.period}
-                  </span>
-                </div>
-
-                <h3 className="text-2xl font-bold tracking-tight text-[var(--color-text)] md:text-3xl">
-                  {item.role}
-                </h3>
-
-                <div className="mt-8 grid gap-6 md:grid-cols-2">
-                  {item.objective ? (
-                    <div>
-                      <h4 className="text-sm font-semibold uppercase tracking-[0.12em] text-[var(--color-text)]">
-                        Obiettivo
-                      </h4>
-                      <p className="mt-2 text-sm leading-relaxed text-[var(--color-muted)] md:text-base">
-                        {item.objective}
-                      </p>
-                    </div>
+                  <h3 className="text-2xl font-bold tracking-tight text-[var(--color-text)] md:text-3xl">
+                    {item.role}
+                  </h3>
+                  {item.company ? (
+                    <p className="mt-2 text-base font-semibold text-[var(--color-text)]">
+                      {item.company}
+                      {item.location ? (
+                        <span className="font-normal text-[var(--color-muted)]">
+                          {' '}
+                          · {item.location}
+                        </span>
+                      ) : null}
+                    </p>
                   ) : null}
-                  {item.contribution ? (
-                    <div>
-                      <h4 className="text-sm font-semibold uppercase tracking-[0.12em] text-[var(--color-text)]">
-                        Il mio contributo
-                      </h4>
-                      <p className="mt-2 text-sm leading-relaxed text-[var(--color-muted)] md:text-base">
-                        {item.contribution}
-                      </p>
-                    </div>
-                  ) : null}
-                </div>
 
-                {item.technologies?.length ? (
+                  <div className="mt-8 grid gap-6 md:grid-cols-2">
+                    {item.objective ? (
+                      <div>
+                        <h4 className="text-sm font-semibold uppercase tracking-[0.12em] text-[var(--color-text)]">
+                          Obiettivo
+                        </h4>
+                        <p className="mt-2 text-sm leading-relaxed text-[var(--color-muted)] md:text-base">
+                          {item.objective}
+                        </p>
+                      </div>
+                    ) : null}
+                    {item.contribution ? (
+                      <div>
+                        <h4 className="text-sm font-semibold uppercase tracking-[0.12em] text-[var(--color-text)]">
+                          Il mio contributo
+                        </h4>
+                        <p className="mt-2 text-sm leading-relaxed text-[var(--color-muted)] md:text-base">
+                          {item.contribution}
+                        </p>
+                      </div>
+                    ) : null}
+                  </div>
+
                   <div className="mt-8">
                     <h4 className="text-sm font-semibold uppercase tracking-[0.12em] text-[var(--color-text)]">
-                      Tecnologie
+                      Il lavoro realizzato
                     </h4>
-                    <ul className="mt-3 flex flex-wrap gap-2">
-                      {item.technologies.map((tech) => (
-                        <li
-                          key={tech}
-                          className="rounded-[var(--radius-full)] bg-[var(--color-surface-soft)] px-3 py-1 text-xs font-medium text-[var(--color-muted)]"
-                        >
-                          {tech}
-                        </li>
-                      ))}
-                    </ul>
+                    <div className="mt-3 overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-border)]">
+                      <ProjectImageCarousel
+                        images={commitImages}
+                        alt={`Interfaccia realizzata durante: ${item.role}`}
+                        captions={commitCaptions}
+                      />
+                    </div>
                   </div>
-                ) : null}
-              </div>
-            </motion.article>
-          ))}
 
-          <div className="grid gap-4">
-            {secondary.map((item, index) => (
+                  {item.technologies?.length ? (
+                    <div className="mt-8">
+                      <h4 className="text-sm font-semibold uppercase tracking-[0.12em] text-[var(--color-text)]">
+                        Tecnologie
+                      </h4>
+                      <ul className="mt-3 flex flex-wrap gap-2">
+                        {item.technologies.map((tech) => (
+                          <li
+                            key={tech}
+                            className="rounded-[var(--radius-full)] bg-[var(--color-surface-soft)] px-3 py-1 text-xs font-medium text-[var(--color-muted)]"
+                          >
+                            {tech}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : null}
+                </div>
+              </motion.article>
+            ) : (
               <motion.div
                 key={item.id}
                 initial={{ opacity: 0, y: 18 }}
@@ -158,12 +178,27 @@ export function Experience() {
                       </div>
 
                       <div className="mb-2 inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-sm)] bg-[var(--color-accent)]/8 text-[var(--color-accent)]">
-                        <Leaf className="h-4 w-4" strokeWidth={1.75} />
+                        {item.id === 'giardiniere' ? (
+                          <Leaf className="h-4 w-4" strokeWidth={1.75} />
+                        ) : (
+                          <Package className="h-4 w-4" strokeWidth={1.75} />
+                        )}
                       </div>
 
                       <h3 className="text-lg font-bold tracking-tight text-[var(--color-text)]">
                         {item.role}
                       </h3>
+                      {item.company ? (
+                        <p className="mt-1 text-sm font-semibold text-[var(--color-text)]">
+                          {item.company}
+                          {item.location ? (
+                            <span className="font-normal text-[var(--color-muted)]">
+                              {' '}
+                              · {item.location}
+                            </span>
+                          ) : null}
+                        </p>
+                      ) : null}
                       {item.description ? (
                         <p className="mt-2 text-sm leading-relaxed text-[var(--color-muted)]">
                           {item.description}
@@ -173,8 +208,8 @@ export function Experience() {
                   </div>
                 </Card>
               </motion.div>
-            ))}
-          </div>
+            ),
+          )}
         </div>
       </div>
     </section>

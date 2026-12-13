@@ -1,4 +1,3 @@
-import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { GitHubIcon } from '@/components/icons'
 import type { GithubProject } from '@/data/githubProjects'
@@ -39,71 +38,16 @@ function ProjectNode({ project }: { project: GithubProject }) {
 }
 
 export function GithubCarousel({ projects }: GithubCarouselProps) {
-  const trackRef = useRef<HTMLDivElement>(null)
-  const [paused, setPaused] = useState(false)
-  const looped = [...projects, ...projects]
-
-  useEffect(() => {
-    const track = trackRef.current
-    if (!track) return
-
-    let frame = 0
-    let offset = 0
-    const speed = 0.35
-
-    const tick = () => {
-      if (!paused) {
-        offset += speed
-        const half = track.scrollWidth / 2
-        if (half > 0 && offset >= half) offset = 0
-        track.style.transform = `translate3d(-${offset}px, 0, 0)`
-      }
-      frame = window.requestAnimationFrame(tick)
-    }
-
-    frame = window.requestAnimationFrame(tick)
-    return () => window.cancelAnimationFrame(frame)
-  }, [paused, projects])
-
   return (
-    <>
-      {/* Desktop / tablet: infinite timeline */}
-      <div
-        className="relative hidden overflow-hidden py-8 md:block"
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-      >
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[var(--color-bg)] to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[var(--color-bg)] to-transparent" />
-
-        <div className="absolute left-0 right-0 top-[calc(50%+0.35rem)] h-px -translate-y-1/2 bg-[var(--color-border)]" />
-
-        <div
-          ref={trackRef}
-          className="flex w-max items-start gap-10 will-change-transform"
-        >
-          {looped.map((project, index) => (
-            <ProjectNode
-              key={`${project.name}-${index}`}
-              project={project}
-            />
-          ))}
-        </div>
-      </div>
-
-      {/* Mobile: native horizontal snap slider */}
-      <div className="md:hidden">
-        <div className="relative">
-          <div className="absolute left-0 right-0 top-[7.6rem] h-px bg-[var(--color-border)]" />
-          <ul className="-mx-5 flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-2 pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {projects.map((project) => (
-              <li key={project.name} className="snap-center">
-                <ProjectNode project={project} />
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </>
+    <div className="relative">
+      <div className="absolute left-0 right-0 top-[7.6rem] h-px md:hidden bg-[var(--color-border)]" />
+      <ul className="-mx-5 flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-4 pt-2 md:mx-0 md:flex-wrap md:justify-center md:gap-x-8 md:gap-y-10 md:overflow-visible md:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {projects.map((project) => (
+          <li key={project.name} className="snap-center">
+            <ProjectNode project={project} />
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }

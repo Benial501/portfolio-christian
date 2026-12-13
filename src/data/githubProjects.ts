@@ -7,23 +7,22 @@ export interface GithubProject {
 
 export const githubProjects: GithubProject[] = [
   {
-    name: 'App asporto - ristorazioni',
-    description:
-      'Piattaforma mobile-first per ordini da asporto e gestione ordini ristoranti',
-    technology: 'TypeScript',
-    github: 'https://github.com/Benial501/prenotazioni-ristorante',
-  },
-  {
     name: 'WALLT',
-    description: 'Web app per la gestione delle finanze personali',
-    technology: 'Vue',
+    description: 'Web app full stack per la gestione delle finanze personali',
+    technology: 'JavaScript',
     github: 'https://github.com/Benial501/wallt',
   },
   {
-    name: 'Daily Quotes',
-    description: 'Gestione delle citazioni degli autori',
+    name: 'DAYLY',
+    description: 'PWA offline per organizzare giornate, progetti e obiettivi',
     technology: 'Vue',
-    github: 'https://github.com/Benial501/progetto-dailyQuotes',
+    github: 'https://github.com/Benial501/dayly',
+  },
+  {
+    name: 'CRM LAB',
+    description: 'Sito della mia agenzia digitale per attività e professionisti',
+    technology: 'TypeScript',
+    github: 'https://github.com/Benial501/crm-lab',
   },
   {
     name: 'Money Tracker',
@@ -38,21 +37,9 @@ export const githubProjects: GithubProject[] = [
     github: 'https://github.com/Benial501/centro_scommesse',
   },
   {
-    name: 'Banca Frontend',
-    description: 'Interfaccia frontend per un progetto bancario',
-    technology: 'TypeScript',
-    github: 'https://github.com/Benial501/progetto_banca_frontend',
-  },
-  {
     name: 'Cosmo35',
-    description: 'Sito web per un’agenzia di pulizie',
+    description: 'Sito vetrina per un’impresa di pulizie',
     technology: 'HTML',
     github: 'https://github.com/Benial501/cosmo35',
-  },
-  {
-    name: 'Tris',
-    description: 'Gioco del tris in JavaScript',
-    technology: 'JavaScript',
-    github: 'https://github.com/Benial501/progettoTris',
   },
 ]

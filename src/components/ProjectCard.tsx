@@ -31,7 +31,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         />
       ) : null}
 
-      <div className="p-6 md:p-8">
+      <div className={project.compact ? 'p-6' : 'p-6 md:p-8'}>
         <div className="mb-4 flex flex-wrap items-center gap-2">
           <span className="rounded-[var(--radius-full)] bg-[var(--color-accent)]/10 px-3 py-1 text-xs font-semibold text-[var(--color-accent)]">
             {project.badge}
@@ -53,28 +53,51 @@ export function ProjectCard({ project }: ProjectCardProps) {
           )}
         </div>
 
-        <h3 className="text-2xl font-bold tracking-tight text-[var(--color-text)] md:text-3xl">
+        <h3
+          className={
+            project.compact
+              ? 'text-xl font-bold tracking-tight text-[var(--color-text)]'
+              : 'text-2xl font-bold tracking-tight text-[var(--color-text)] md:text-3xl'
+          }
+        >
           {project.title}
         </h3>
 
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
-          <div>
+        {project.compact ? (
+          <p className="mt-3 text-sm leading-relaxed text-[var(--color-muted)] md:text-base">
+            {project.solution}
+          </p>
+        ) : (
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            <div>
+              <h4 className="text-sm font-semibold uppercase tracking-[0.12em] text-[var(--color-text)]">
+                Il problema
+              </h4>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--color-muted)] md:text-base">
+                {project.problem}
+              </p>
+            </div>
+            <div>
+              <h4 className="text-sm font-semibold uppercase tracking-[0.12em] text-[var(--color-text)]">
+                La soluzione
+              </h4>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--color-muted)] md:text-base">
+                {project.solution}
+              </p>
+            </div>
+          </div>
+        )}
+
+        {project.details ? (
+          <div className="mt-8">
             <h4 className="text-sm font-semibold uppercase tracking-[0.12em] text-[var(--color-text)]">
-              Il problema
+              Cosa ho sviluppato
             </h4>
             <p className="mt-2 text-sm leading-relaxed text-[var(--color-muted)] md:text-base">
-              {project.problem}
+              {project.details}
             </p>
           </div>
-          <div>
-            <h4 className="text-sm font-semibold uppercase tracking-[0.12em] text-[var(--color-text)]">
-              La soluzione
-            </h4>
-            <p className="mt-2 text-sm leading-relaxed text-[var(--color-muted)] md:text-base">
-              {project.solution}
-            </p>
-          </div>
-        </div>
+        ) : null}
 
         <div className="mt-8">
           <h4 className="text-sm font-semibold uppercase tracking-[0.12em] text-[var(--color-text)]">

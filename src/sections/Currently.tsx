@@ -30,6 +30,10 @@ export function Currently() {
             attraverso nuovi progetti personali, approfondimento delle
             tecnologie frontend e sperimentazione di nuovi strumenti.
           </p>
+          <p className="mt-3 max-w-2xl text-base font-semibold leading-relaxed text-[var(--color-text)] md:text-lg">
+            Cerco un ruolo da Junior Web Developer (apprendistato o contratto
+            junior), da remoto o a Firenze.
+          </p>
         </SectionTitle>
 
         <div className="grid gap-4 sm:grid-cols-3">

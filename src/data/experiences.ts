@@ -1,6 +1,8 @@
 export interface Experience {
   id: string
   role: string
+  company?: string
+  location?: string
   category: string
   period: string
   objective?: string
@@ -12,10 +14,22 @@ export interface Experience {
 
 export const experiences: Experience[] = [
   {
+    id: 'poste-italiane',
+    role: 'Addetto allo smistamento pacchi',
+    company: 'Poste Italiane',
+    location: 'Sesto Fiorentino',
+    category: 'Contratto a tempo determinato',
+    period: 'Dicembre 2026 — in corso',
+    description:
+      'Smistamento e gestione dei pacchi in un centro logistico ad alto volume, nel rispetto di tempi, procedure e standard di qualità. Lavoro in team in un ambiente organizzato.',
+  },
+  {
     id: 'stage-commit',
-    role: 'Sistema prenotazione sale riunioni',
+    role: 'Stagista Sviluppatore Frontend (PCTO)',
+    company: 'Commit Software',
+    location: 'Firenze',
     category: 'Stage aziendale',
-    period: '2025 / 2026',
+    period: 'Settembre 2025 · 1 mese',
     objective:
       'Creazione di un’interfaccia per gestire in modo semplice disponibilità e prenotazioni delle sale aziendali.',
     contribution:

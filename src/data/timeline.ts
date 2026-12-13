@@ -3,7 +3,9 @@ import {
   BookOpen,
   Briefcase,
   FolderKanban,
+  GraduationCap,
   Leaf,
+  Package,
   ShoppingBag,
 } from 'lucide-react'
 
@@ -17,11 +19,19 @@ export interface TimelineEvent {
 
 export const timeline: TimelineEvent[] = [
   {
+    id: 'itis',
+    year: '2021',
+    title: 'Inizio ITIS Antonio Meucci',
+    description:
+      'Inizio il percorso all’ITIS Antonio Meucci, indirizzo Informatica e Telecomunicazioni.',
+    icon: BookOpen,
+  },
+  {
     id: 'ecommerce',
     year: '2022',
-    title: 'Prima esperienza informatica — Progetto e-commerce',
+    title: 'Primo progetto online — E-commerce',
     description:
-      'Ho realizzato il mio primo progetto online durante la seconda superiore, avvicinandomi al mondo digitale e alla creazione di prodotti web.',
+      'Realizzo il mio primo progetto online, avvicinandomi al mondo digitale e alla creazione di prodotti web.',
     icon: ShoppingBag,
   },
   {
@@ -29,31 +39,39 @@ export const timeline: TimelineEvent[] = [
     year: '2023',
     title: 'Prima esperienza lavorativa — Manutenzione giardini',
     description:
-      'Durante i periodi estivi ho lavorato nella manutenzione di giardini privati, sviluppando responsabilità, precisione e organizzazione del lavoro.',
+      'Durante l’estate lavoro nella manutenzione di giardini privati, sviluppando responsabilità, precisione e organizzazione del lavoro.',
     icon: Leaf,
   },
   {
-    id: 'formazione',
-    year: '2023 — 2025',
-    title: 'Formazione informatica',
+    id: 'stage-commit',
+    year: 'Settembre 2025',
+    title: 'PCTO presso Commit Software',
     description:
-      'Durante il percorso scolastico ho costruito le basi dello sviluppo software e web attraverso studio e progetti pratici.',
-    icon: BookOpen,
+      'Prima esperienza in ambiente aziendale come stagista sviluppatore frontend, su un’interfaccia per la prenotazione delle sale riunioni.',
+    icon: Briefcase,
   },
   {
-    id: 'stage-commit',
-    year: '2025 / 2026',
-    title: 'Stage aziendale — Commit',
+    id: 'diploma',
+    year: '2026',
+    title: 'Diploma di Perito informatico',
     description:
-      'Prima esperienza in ambiente aziendale, collaborando allo sviluppo di un progetto interno per la gestione delle prenotazioni.',
-    icon: Briefcase,
+      'Mi diplomo in Informatica e Telecomunicazioni all’ITIS Antonio Meucci.',
+    icon: GraduationCap,
   },
   {
     id: 'progetti-personali',
     year: '2026',
-    title: 'Progetti personali',
+    title: 'WALLT in produzione e progetti personali',
     description:
-      'Continuo ad accumulare esperienza pratica creando progetti personali, applicando e consolidando competenze di sviluppo, design e product thinking.',
+      'Pubblico WALLT in produzione e continuo a sviluppare progetti personali come DAYLY e CRM LAB.',
     icon: FolderKanban,
+  },
+  {
+    id: 'poste',
+    year: 'Dicembre 2026',
+    title: 'Poste Italiane',
+    description:
+      'Inizio a lavorare come addetto allo smistamento pacchi nel centro logistico di Sesto Fiorentino.',
+    icon: Package,
   },
 ]

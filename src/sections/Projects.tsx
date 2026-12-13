@@ -9,6 +9,8 @@ import asportoHome from '@/assets/projects/asporto-home.jpg'
 import asportoMenu from '@/assets/projects/asporto-menu.jpg'
 import asportoCarrello from '@/assets/projects/asporto-carrello.jpg'
 import asportoRistorante from '@/assets/projects/asporto-ristorante.jpg'
+// Provvisorio: schermata di avvio, da sostituire con screenshot reali dell'app
+import daylyDesktop from '@/assets/projects/dayly-desktop.png'
 
 const projectsWithImages = projects.map((project) => {
   if (project.id === 'wallt') {
@@ -16,6 +18,14 @@ const projectsWithImages = projects.map((project) => {
       ...project,
       images: [walltDesktop, walltMobile, walltTransazioni, walltLogin],
       imageCaptions: ['Desktop', 'Mobile', 'Transazioni', 'Login'],
+    }
+  }
+
+  if (project.id === 'dayly') {
+    return {
+      ...project,
+      images: [daylyDesktop],
+      imageCaptions: ['Avvio'],
     }
   }
 
@@ -30,6 +40,9 @@ const projectsWithImages = projects.map((project) => {
   return project
 })
 
+const mainProjects = projectsWithImages.filter((project) => !project.compact)
+const otherProjects = projectsWithImages.filter((project) => project.compact)
+
 export function Projects() {
   return (
     <section id="progetti" className="py-20 md:py-28">
@@ -40,10 +53,23 @@ export function Projects() {
         />
 
         <div className="grid gap-5">
-          {projectsWithImages.map((project) => (
+          {mainProjects.map((project) => (
             <ProjectCard key={project.id} project={project} />
           ))}
         </div>
+
+        {otherProjects.length > 0 ? (
+          <div className="mt-14">
+            <h3 className="mb-5 text-sm font-semibold uppercase tracking-[0.14em] text-[var(--color-muted)]">
+              Altri progetti
+            </h3>
+            <div className="grid gap-5 md:grid-cols-2">
+              {otherProjects.map((project) => (
+                <ProjectCard key={project.id} project={project} />
+              ))}
+            </div>
+          </div>
+        ) : null}
       </div>
     </section>
   )

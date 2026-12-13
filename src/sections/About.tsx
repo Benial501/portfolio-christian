@@ -6,11 +6,13 @@ export function About() {
       <div className="container-page">
         <SectionTitle title="Chi sono">
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--color-muted)] md:text-lg">
-            Ho iniziato a programmare durante il percorso scolastico,
-            sviluppando interesse per il mondo web e per la creazione di
-            applicazioni. Oggi continuo il mio percorso attraverso studio,
-            progetti personali ed esperienze pratiche, con l’obiettivo di
-            migliorare continuamente le mie competenze.
+            Ho iniziato a programmare a scuola e da allora non ho più smesso:
+            progetto e pubblico applicazioni web reali, come WALLT, una web app
+            full stack per la gestione delle finanze personali. Uso ogni giorno
+            strumenti di AI come Claude Code e Cursor per sviluppare, testare e
+            correggere il codice più in fretta, senza rinunciare a capire cosa
+            scrivo. Oggi lavoro in Poste Italiane e cerco un ruolo da Junior Web
+            Developer, da remoto o a Firenze.
           </p>
         </SectionTitle>
       </div>
