@@ -74,7 +74,6 @@ export function Footer() {
       <div className="border-t border-[var(--color-border)]">
         <div className="container-page flex flex-col gap-2 py-5 text-xs text-[var(--color-muted)] md:flex-row md:items-center md:justify-between">
           <p>© {year} Christian Maiolo. Tutti i diritti riservati.</p>
-          <p>Max può modificare il sito</p>
           <a href="#home" className="hover:text-[var(--color-text)]">
             Torna su
           </a>
